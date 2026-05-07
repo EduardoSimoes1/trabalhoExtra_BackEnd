@@ -1,0 +1,17 @@
+services:
+  db:
+    image: postgres:15
+    container_name: postgres_alembic
+    restart: always
+    environment:
+      POSTGRES_USER: user_admin
+      POSTGRES_PASSWORD: mypassword123
+      POSTGRES_DB: meu_projeto_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+  
